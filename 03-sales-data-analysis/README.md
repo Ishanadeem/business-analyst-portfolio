@@ -1,6 +1,6 @@
 # Online Store – Sales Data Analysis (SQL + Python)
 
-> Portfolio case study · fictional store · **sample data made for practice** · by Isha Nadeem
+> Portfolio case study · fictional store · **simulated data** · by Isha Nadeem
 
 ## 1. The business question
 **StyleKart** is a small online clothing store in Pakistan. The owner noticed that sales in the
@@ -22,11 +22,13 @@ One file, [`data/orders.csv`](data/orders.csv): **330 orders from January to Dec
 | `delivery_days` | Days from order to delivery |
 | `returned` | Yes / No |
 
-The data is made up by [`generate_data.py`](generate_data.py) so the project can be shared publicly.
+The orders are **simulated** with [`generate_data.py`](generate_data.py), so the project can be shared publicly.
+The slow courier in Karachi and its effects are built into the data. The exercise is to find them
+with SQL and explain them to the owner.
 
 ## 3. How I analysed it
 1. Loaded the CSV into a SQLite database
-2. Wrote **7 SQL queries**, each answering one business question ([`queries.sql`](queries.sql))
+2. Wrote **8 SQL queries**, each answering one business question ([`queries.sql`](queries.sql))
 3. Made 4 charts with Python (pandas + matplotlib) ([`analysis.py`](analysis.py))
 4. Turned the results into recommendations for the owner
 
@@ -52,7 +54,7 @@ The **average order value stayed about the same** (around PKR 5,000), so the dro
 | Multan | 3.6 | 5.0 |
 | Faisalabad | 3.0 | 2.3 |
 
-Karachi sales fell from about PKR 33,900 to PKR 11,000 a month. That is **about 86% of the whole drop**.
+Karachi sales fell from about PKR 33,900 to PKR 11,000 a month. That is **about 86% of the whole drop** (query Q8).
 
 ### Finding 3 – Karachi deliveries became much slower from September
 In September the store started using a new courier in Karachi.
@@ -91,7 +93,7 @@ confirmed with more data.
 | 1 | **Fix Karachi delivery first:** go back to the old courier or add a second one, with a target of 4 days or less | Slow delivery started right before Karachi orders dropped, and late orders are returned 4× more often |
 | 2 | **Win back Karachi customers:** send a "sorry" discount or free delivery to Karachi customers who ordered in Jan–Aug | Repeat customers bring 88% of sales |
 | 3 | **Add a size guide for shoes** | Shoes have the highest return rate |
-| 4 | **Track delivery time every week** by city, with an alert if it goes above 5 days | The problem ran for 3 months before anyone noticed |
+| 4 | **Track delivery time every week** by city, with an alert if it goes above 5 days | Slow deliveries ran from September to December, four months |
 
 **Next step:** after the courier fix, compare Karachi orders and returns month by month to confirm the improvement.
 

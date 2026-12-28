@@ -1,6 +1,5 @@
 """
-Creates the SAMPLE dataset used in this case study (data/orders.csv).
-The data is made up for practice. A fixed random seed means it is the same every time.
+Creates the simulated dataset used in this case study (data/orders.csv). A fixed random seed means it is the same every time.
 """
 import csv
 import os

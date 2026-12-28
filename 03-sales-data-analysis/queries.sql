@@ -60,3 +60,23 @@ SELECT ROUND(AVG(order_value_pkr), 0) AS avg_order_value_pkr,
               (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) >= 2)
               THEN order_value_pkr ELSE 0 END) / SUM(order_value_pkr), 1) AS repeat_customer_sales_pct
 FROM orders;
+
+-- Q8: Which city caused the drop? Monthly averages, Jan-Sep (9 months) vs Oct-Dec (3 months)
+WITH city_avg AS (
+    SELECT city,
+           SUM(CASE WHEN order_date <  '2025-10-01' THEN 1 ELSE 0 END) / 9.0               AS orders_before,
+           SUM(CASE WHEN order_date >= '2025-10-01' THEN 1 ELSE 0 END) / 3.0               AS orders_after,
+           SUM(CASE WHEN order_date <  '2025-10-01' THEN order_value_pkr ELSE 0 END) / 9.0 AS sales_before,
+           SUM(CASE WHEN order_date >= '2025-10-01' THEN order_value_pkr ELSE 0 END) / 3.0 AS sales_after
+    FROM orders
+    GROUP BY city
+)
+SELECT city,
+       ROUND(orders_before, 1) AS orders_per_month_before,
+       ROUND(orders_after, 1)  AS orders_per_month_after,
+       ROUND(sales_before)     AS sales_per_month_before,
+       ROUND(sales_after)      AS sales_per_month_after,
+       ROUND(100.0 * (sales_before - sales_after)
+             / (SELECT SUM(sales_before) - SUM(sales_after) FROM city_avg), 1) AS share_of_drop_pct
+FROM city_avg
+ORDER BY share_of_drop_pct DESC;
