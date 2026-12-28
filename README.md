@@ -1,13 +1,14 @@
 # Business Analyst Portfolio – Isha Nadeem
 
 Short case studies that show core business analysis skills: writing requirements, mapping processes and analysing data.
-Each project is a fictional example made for practice and to show how I work.
+Case study 4 is a real project with answers from five people. Case studies 1 to 3 are fictional examples that show how I work.
 
 | # | Project | What it shows |
 |---|---|---|
 | 1 | [Café Ordering App – User Stories](01-cafe-ordering-user-stories/README.md) | User stories, acceptance criteria (Given / When / Then), MoSCoW prioritisation, scope |
 | 2 | [University Fee Payment – Process Flow](02-fee-payment-process-flow/README.md) | As-is vs to-be process maps, problem analysis, process improvement, KPIs |
 | 3 | [Online Store – Sales Data Analysis](03-sales-data-analysis/README.md) | SQL queries, Python charts, root-cause analysis, business recommendations |
+| 4 | [Crop Profit Calculator – From Farmer Feedback to a Change](04-crop-profit-calculator/README.md) | **Real project:** stakeholder needs, gap analysis, requirements, a change made after feedback |
 
 ## About me
 My background is in software engineering, and I am interested in business and data analysis. I like finding
