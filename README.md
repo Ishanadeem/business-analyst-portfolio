@@ -10,9 +10,18 @@ Each project is a fictional example made for practice and to show how I work.
 | 3 | [Online Store – Sales Data Analysis](03-sales-data-analysis/README.md) | SQL queries, Python charts, root-cause analysis, business recommendations |
 
 ## About me
-Business Analyst with experience at Fuizion and internships in Software Quality Assurance and Data Analysis.
-BS Software Engineering, University of Management and Technology (UMT), Lahore.
+My background is in software engineering, and I am interested in business and data analysis. I like finding
+out why a problem happens and explaining the answer in simple words.
 
-**Final Year Project:** [SmartVolt – Electricity Price Forecasting using Deep Learning](https://github.com/Ishanadeem/smartvolt)
+- **Education:** BS Software Engineering, University of Management and Technology (UMT), Lahore
+- **Experience:** Fuizion, and internships in Software Quality Assurance and Data Analysis
 
-**Tools:** Jira · Figma · SQL · Python · Excel · Tableau / Power BI
+**Projects with real data**
+- [Crop Choice and Profit Risk in Toba Tek Singh](https://github.com/Ishanadeem/crop-choice-toba-tek-singh):
+  data analysis and an online profit calculator for farmers ([open it](https://crop-choice-tts.streamlit.app))
+- [SmartVolt](https://github.com/Ishanadeem/smartvolt): electricity price forecasting with deep
+  learning (final year project)
+
+**Tools used in these projects:** SQL · Python (pandas, matplotlib) · Streamlit
+
+**Other tools:** Jira · Figma · Excel · Tableau / Power BI
