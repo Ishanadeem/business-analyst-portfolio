@@ -45,9 +45,14 @@ flowchart TD
     C --> D{How to pay?}
     D -- Mobile banking / app --> E[Pay using the payment ID]
     D -- Bank branch --> F[Pay at any branch<br/>using the payment ID]
-    E --> G[Bank confirms payment<br/>to university system automatically]
-    F --> G
-    G --> H([Fee marked as paid<br/>+ email receipt to student])
+    E --> P{Payment successful?}
+    F --> P
+    P -- No --> D
+    P -- Yes --> G{Bank confirmation received?}
+    G -- Yes --> H([Fee marked as paid<br/>+ email receipt to student])
+    G -- Not within 1 day --> K[Accounts staff check<br/>the payment ID with the bank]
+    K -- Payment found --> H
+    K -- Not found --> D
 ```
 
 **Time taken:** a few minutes · **Visits:** 0 (or 1 if paying at a bank branch)
@@ -68,6 +73,8 @@ flowchart TD
 | Time to complete payment | 2–3 days | Same day |
 | Wrong "unpaid" records per semester | Many | Close to zero |
 | Students visiting accounts office about fees | Most students | Only special cases |
+
+The "before" values are assumptions for this fictional case. In a real project I would measure them first.
 
 ## 7. Skills shown
 Process mapping (as-is / to-be) · Problem identification · Process improvement · Success metrics (KPIs)
