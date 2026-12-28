@@ -31,10 +31,10 @@ and pick up their food without waiting in line.
 | US-04 | As a **customer**, I want to **get a notification when my order is ready** so that I don't wait at the counter. | Must |
 | US-05 | As **café staff**, I want to **see new orders on a screen in the order they came in** so that I can prepare them in the right order. | Must |
 | US-06 | As **café staff**, I want to **mark an order as "Ready"** so that the customer is notified automatically. | Must |
-| US-07 | As the **owner**, I want to **mark an item as "Sold out"** so that customers can't order it. | Should |
+| US-07 | As the **owner**, I want to **mark an item as "Sold out"** so that customers can't order it. | Must |
 | US-08 | As the **owner**, I want to **see a daily sales summary** so that I know which items sell the most. | Could |
 
-**Priority key (MoSCoW):** Must = needed for the first version · Should = important, can wait a little · Could = nice to have
+**Priority key (MoSCoW):** Must = needed for the first version · Could = nice to have
 
 ## 5. Acceptance criteria
 
@@ -77,12 +77,14 @@ Each story is "done" only when all of its acceptance criteria pass.
 
 ```mermaid
 flowchart TD
-    A[Customer places order] --> B[Customer pays]
-    B --> C[Order appears on staff screen]
+    A[Customer places order] --> B{How to pay?}
+    B -- Pay online --> P[Customer pays in the app]
+    B -- Cash on pickup --> C[Order appears on staff screen]
+    P --> C
     C --> D[Staff prepare food]
     D --> E[Staff tap 'Ready']
     E --> F[Customer gets notification]
-    F --> G[Customer picks up food]
+    F --> G[Customer picks up food<br/>and pays now if cash]
 ```
 
 ## 8. Skills shown
